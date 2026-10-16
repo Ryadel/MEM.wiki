@@ -10,7 +10,7 @@ Everything that needs more lives in an extension you choose to install.
 | [mem-toolbox](mem-toolbox) | 1.0.3 | Which tool or library to use for a task, and whether it is installed on this machine | its machine file in `~/.mem/`, and approved package installs into a dedicated environment | no |
 | [mem-workspace](mem-workspace) | 1.0.0 | Knowledge base in a private repository beside a public one, plus an optional wiki | no | no |
 | [mem-stats](mem-stats) | 0.1.1 | Measure what agent sessions consume, into a local ledger of counts | no | yes |
-| [mem-optimize](mem-optimize) | 0.1.1 | Guided restarts, long-pause guard, re-orientation after compaction, KB page weight | no | yes |
+| [mem-optimize](mem-optimize) | 0.1.2 | Guided restarts, long-pause guard, re-orientation after compaction, KB page weight | no | yes |
 
 [mem-cleaner](mem-cleaner) is also in the repository, but it is still in development and not yet in the catalogue.
 

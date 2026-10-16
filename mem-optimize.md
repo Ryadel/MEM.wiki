@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.1.1 |
+| Version | 0.1.2 |
 | Commands | `MEM OPTIMIZE` with subcommands `SETUP`, `STATUS`, `RESET`, `PAGES` |
 | Executable content | Yes: four Python runners (`hook_prompt.py`, `hook_session.py`, `wizard.py`, `pages.py`) |
 | External actions | No |
@@ -41,6 +41,8 @@ When the advisor asks for it, the agent proposes a restart in one short line. On
 3. asks you to type `/clear` and send any message.
 
 A `SessionStart` hook then injects the note into the fresh session and marks it consumed, so it is never injected twice. The agent's first reply confirms that the note was restored. A note older than two hours is left alone. The agent never writes a note unasked.
+
+`/clear` is the recommended way, but opening a new conversation instead (the new-chat button in VS Code, `/new` in Codex) also works. In that case the note is injected only within 15 minutes of being written, and only if another session of the same project was active since then. Without that check, a new conversation in another project could pick up the note. A held prompt (below) is carried into a new conversation in the same way, but only in the folder where it was stopped.
 
 ### Held prompt after a long pause
 
