@@ -59,7 +59,7 @@ Extensions add commands to the same namespace. A short map, with the details on 
 | `MEM REVIEW <target>` | [mem-commands](mem-commands) | Assess a plan, task or troubleshooting note before it is implemented |
 | `MEM CHECK <target>` | [mem-commands](mem-commands) | Verify work declared complete against what actually exists |
 | `MEM DEFINE <COMMAND>` | [mem-commands](mem-commands) | Write a command of your own |
-| `MEM TOOLS`, `MEM TOOLS CHECK` | [mem-toolbox](mem-toolbox) | What tools and libraries are known; probe runtimes and environments |
+| `MEM TOOLS`, `CHECK`, `SETUP` | [mem-toolbox](mem-toolbox) | What tools and libraries are known; probe runtimes and environments; record this computer's tools folder and environments once |
 | `MEM WORKSPACE`, `CHECK`, `INIT` | [mem-workspace](mem-workspace) | Status of every repository in the workspace; check the layout; record it |
 | `MEM STATS ...` | [mem-stats](mem-stats) | `SETUP`, `STATUS`, `RESET`, `REPORT`, `WATCH`, `INGEST`, `PRUNE`, `INIT`, `INVENTORY`, `READ` |
 | `MEM OPTIMIZE ...` | [mem-optimize](mem-optimize) | `SETUP`, `STATUS`, `RESET`, `PAGES` |

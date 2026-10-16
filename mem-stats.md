@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Commands | `MEM STATS` with subcommands `SETUP`, `STATUS`, `RESET`, `REPORT`, `WATCH`, `INGEST`, `PRUNE`, `INIT`, `INVENTORY`, `READ` |
 | Executable content | Yes: five Python runners (`stats.py`, `claude_code.py`, `codex.py`, `hook_ingest.py`, `setup.py`) |
 | External actions | No |
@@ -60,7 +60,7 @@ A report is built from the ledger on demand, as readable Markdown (`--format tex
 | `projects` | Per project: sessions, requests, tokens, cost, MEM share |
 | `mem_attribution` | MEM's share of input (Claude Code) |
 | `context_composition` | Prompt tokens by source (your messages, assistant output, attachments, each tool, each MCP server), new versus carried |
-| `fixed_overhead` | System prompt, tool definitions and listings carried by every request, including tools loaded but never called |
+| `fixed_overhead` | System prompt, tool definitions and listings carried by every request; per tool, its weight, calls per 1,000 requests and last call; the tools never or rarely called (at most once per 1,000 requests) |
 | `kb_pages` | The knowledge base pages that cost most |
 | `cache_breaks` | Requests that rewrote at least half of a 10k+ prompt, by likely cause (idle time, model change, context reduced), with the cost of the rewrite |
 | `costliest` | Top sources, pages and overhead items in one place |

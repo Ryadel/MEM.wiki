@@ -7,10 +7,10 @@ Everything that needs more lives in an extension you choose to install.
 | Extension | Version | What it is for | Reaches outside the repository | Ships code |
 |---|---|---|---|---|
 | [mem-commands](mem-commands) | 1.0.0 | Review plans before building them, verify "done" claims, define your own commands | no | no |
-| [mem-toolbox](mem-toolbox) | 1.0.2 | Which tool or library to use for a task, and whether it is installed on this machine | only approved package installs into a dedicated environment | no |
+| [mem-toolbox](mem-toolbox) | 1.0.3 | Which tool or library to use for a task, and whether it is installed on this machine | its machine file in `~/.mem/`, and approved package installs into a dedicated environment | no |
 | [mem-workspace](mem-workspace) | 1.0.0 | Knowledge base in a private repository beside a public one, plus an optional wiki | no | no |
-| [mem-stats](mem-stats) | 0.1.0 | Measure what agent sessions consume, into a local ledger of counts | no | yes |
-| [mem-optimize](mem-optimize) | 0.1.0 | Guided restarts, long-pause guard, re-orientation after compaction, KB page weight | no | yes |
+| [mem-stats](mem-stats) | 0.1.1 | Measure what agent sessions consume, into a local ledger of counts | no | yes |
+| [mem-optimize](mem-optimize) | 0.1.1 | Guided restarts, long-pause guard, re-orientation after compaction, KB page weight | no | yes |
 
 [mem-cleaner](mem-cleaner) is also in the repository, but it is still in development and not yet in the catalogue.
 
@@ -38,8 +38,8 @@ It has two layers:
 
 An extension you have not customised simply has no `custom/` folder, which is normal. A few extensions declare a
 **bootstrap entry**, a single file under `custom/` created at installation because it holds data that would
-otherwise have nowhere obvious to go. [mem-toolbox](mem-toolbox) uses one for the per-machine record of where your
-tools are.
+otherwise have nowhere obvious to go. [mem-workspace](mem-workspace) uses one for the record of which folder holds which
+repository.
 
 Each extension states whether its base or your custom layer wins when both define the same entry, because the right
 answer differs. Letting a custom entry shadow a command could hijack it. Letting your local knowledge override a

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Commands | `MEM OPTIMIZE` with subcommands `SETUP`, `STATUS`, `RESET`, `PAGES` |
 | Executable content | Yes: four Python runners (`hook_prompt.py`, `hook_session.py`, `wizard.py`, `pages.py`) |
 | External actions | No |
@@ -26,7 +26,7 @@ Its scope is the **context lifecycle**: when a session should end, how the work 
 | **Guided restart** | Only after you agree: the agent updates the resume point, writes a short handoff note and asks you to type `/clear`; the fresh session opens by confirming the note was restored | The note, a few thousand characters |
 | **Long-pause stop** | After a pause longer than the prompt cache lasts, on a context of 200k+ tokens, your first prompt is stopped once with a choice | Nothing is sent to the model when stopping |
 | **After a compaction** | A short pointer tells the agent to re-read the KB index and the latest resume point | A few hundred characters once per compaction, plus the two re-reads |
-| **Unused tools** | Built-in tools you never call are disabled, so their definitions leave every request | Takes effect in a new session (Claude Code only) |
+| **Unused tools** | Built-in tools you choose to disable leave every request: a loaded tool's definition is re-sent each time, called or not | Takes effect in a new session (Claude Code only) |
 
 ### Advisor
 
@@ -67,7 +67,7 @@ Install it from the extension catalogue or accept the agent's offer. It ships co
 2. **Advisor**: on at 400k / 600k (recommended), custom thresholds, or off.
 3. **Guided restart**: on (recommended) or off.
 4. **After a long pause**: stop the first prompt and offer `/clear` with the message carried over (recommended), or nothing.
-5. **Unused tools** (Claude Code only): with mem-stats installed, the wizard pre-selects tools loaded but never or almost never called, and tells you what each does, its definition size and its calls. A tool you called recently is never pre-selected; a tool you did not select is never disabled.
+5. **Unused tools** (Claude Code only): which tools to disable. `Artifact` is always offered, because its definition is among the largest and is re-sent with every request even if you never use it. With mem-stats installed, the options also include every tool never called, every tool called at most once per 1,000 requests, and every tool whose definition weighs at least 1% of your input, ranked by weight. For each, the wizard tells you what it does, its weight, its calls and when it was last called, and what you lose by disabling it. It pre-selects only tools not called in the last 30 days; a tool you did not select is never disabled.
 6. **Scope**, per enabled element: all projects (recommended, user settings) or only this project (`<workspace>/.claude/settings.local.json`).
 7. **Costs in the advice**: tokens plus API-equivalent cost (recommended, needs mem-stats' price card) or tokens only. On a subscription the money is a valuation, not what you pay.
 8. **After a compaction**: inject the re-orientation pointer (recommended) or nothing.
