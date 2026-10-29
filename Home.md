@@ -52,7 +52,7 @@ then inspect the project before making implementation claims.
 | [mem-toolbox](mem-toolbox) | 1.0.3 | Which tool or library to use for a task, and whether it is really installed on this machine |
 | [mem-workspace](mem-workspace) | 1.0.0 | The knowledge base in a private repository beside a public one, with an optional wiki |
 | [mem-stats](mem-stats) | 0.1.1 | Measures what agent sessions consume (tokens, cache, context composition) into a local ledger |
-| [mem-optimize](mem-optimize) | 0.1.2 | Keeps long sessions from wasting tokens: guided restarts, long-pause guard, re-orientation after compaction |
+| [mem-optimize](mem-optimize) | 0.3.0 | Keeps long sessions from wasting tokens: guided restarts, long-pause guard, re-orientation after compaction |
 | [mem-cleaner](mem-cleaner) | 0.1.0 | In development, not yet in the catalogue: cleaning pipelines over files agents write |
 
 ## Links
