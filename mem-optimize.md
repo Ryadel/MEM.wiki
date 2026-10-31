@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.3.0 |
+| Version | 0.3.1 |
 | Commands | `MEM OPTIMIZE` with subcommands `SETUP`, `STATUS`, `RESET`, `PAGES` |
 | Executable content | Yes: five Python runners (`hook_prompt.py`, `hook_session.py`, `clients.py`, `wizard.py`, `pages.py`) and a JavaScript plugin template for OpenCode and Kilo Code (`opencode-plugin.js`) |
 | External actions | No |
@@ -61,6 +61,13 @@ If you return after the prompt cache has expired (its lifetime is read from the 
 - **(B)** Send a message again within 10 minutes, the same one or another, to continue in the current session anyway.
 
 Since the model is not called when a prompt is stopped, no agent can write a handoff note at that moment; the snapshot stands in for it. Your stopped message is never lost: once delivered it is kept for a week, then deleted.
+
+These are never stopped:
+
+- **`/clear`, `/new` and `/compact`.** They are the way out the stop recommends; if the client passes one to the hook as text (seen in VS Code while an idle compaction was pending), it goes through.
+- **After a compaction.** The size is read from the summary that replaced the conversation (`/compact`, auto-compact), not from the context measured before it.
+- **A pause Claude Code compacts itself.** Claude Code's idle compaction (`idleCompaction`, on by default) summarizes a conversation of 200k+ tokens left idle for about an hour on the one-hour cache, and your next message sends the summary: the pause costs little, and stopping that message would only delay the summary, which Claude Code applies after the hook. So when its conditions hold the stop stands down, and the advisor too, since the context is about to be replaced. The hook checks them from what it can read: the last request on the one-hour cache, Claude Code 2.1.290 or later, `idleCompaction` and `autoCompactEnabled` not `false` in the settings files (user, project, local, managed), `DISABLE_AUTO_COMPACT`, `DISABLE_COMPACT` and the variables that turn off feature flags not set, and the context at or above `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS`. On the five-minute cache, or with idle compaction turned off, the stop works as before. If you prefer the stop's choice to a summary, set `"idleCompaction": false`.
+- **Codex signed in with ChatGPT.** OpenAI announced in October 2026 that signed-in Codex keeps the conversation's cache indefinitely, so a pause costs no rewrite. The hook reads only `auth_mode` from Codex's `auth.json`, never the tokens. With an API key, or when the file is missing, the 30-minute lifetime still applies. The advisor works as before.
 
 ### After a compaction
 
