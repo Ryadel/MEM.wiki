@@ -70,7 +70,8 @@ one machine and should not be synced.
 Several agents may write the same file at once. Every write runs as one short command: it checks what it is about to
 write, takes a lock that the operating system itself releases when the command ends — even if it is killed — re-reads
 the file, merges its change with whatever another agent wrote in the meantime, and replaces the file in one step.
-Nothing is lost, no file is left half written, and a malformed or missing record changes nothing.
+Nothing is lost, no file is left half written, and a malformed or missing record changes nothing. The small `.lock`
+files you may see beside these files are part of the mechanism: leave them in place.
 
 ## Keeping the knowledge base clean
 
