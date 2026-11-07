@@ -32,7 +32,7 @@ Available on every installation, with no extension:
 | Command | What it does |
 |---|---|
 | `MEM HELP` | Lists the available commands with a one-line purpose each. `MEM HELP <extension-id>` explains one extension in full |
-| `MEM STATUS` | Reports the MEM version, `KB_ROOT`, the configuration in effect, and each registered extension with its status and installed and available versions |
+| `MEM STATUS` | Reports the MEM version, `KB_ROOT`, the configuration in effect, each registered extension with its status and installed and available versions, open upgrade steps, and — from the [machine base](Machine-Base) — the date of the machine summary and the projects on this computer that are behind |
 | `MEM INIT` | Runs first-time initialization, including the extension offer |
 | `MEM UPDATE` | Updates `MEM.md`, applies the upgrade steps, checks extension versions, offers new extensions |
 | `MEM LINT` | Reviews the knowledge base, or one path of it |

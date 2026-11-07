@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 1.0.0 |
+| **Version** | 1.0.1 |
 | **Commands** | `MEM WORKSPACE`, `MEM WORKSPACE CHECK`, `MEM WORKSPACE INIT` |
 | **Executable content** | No |
 | **External actions** | No. It runs a closed list of read-only local `git` commands, nothing else |
@@ -111,6 +111,7 @@ What `CHECK` looks at, in short:
 | Layout | the workspace root is not a repository; each role folder is a repository top level; none is nested in another; remotes match the record |
 | Knowledge base placement | the knowledge base is tracked in the private repository (an error if it resolves to a public one); no knowledge base file is tracked in, or about to be added to, a public repository |
 | Leaks | no public file contains a string that resolves to the private repository (its `owner/repo`, a `../private/` path, the knowledge base path, or your extra patterns) |
+| Machine facts | no file in a public repository or the wiki names this computer's hostname, your user name or your home folder (a warning, with a host-neutral form proposed) — see [Machine base](Machine-Base) |
 | History | no knowledge base file appears in a public repository's history (a warning: it is still public in every existing clone) |
 | Safety nets | the private folder is ignored in each public repository; the wiki folder is not; public files do not link to wiki pages by relative path, which is already broken on the public site |
 | Visibility | always reported as `info`: repository visibility cannot be verified offline |

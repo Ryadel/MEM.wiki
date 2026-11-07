@@ -3,6 +3,7 @@
 - [Getting Started](Getting-Started)
 - [Knowledge Base](Knowledge-Base)
 - [How the Agent Works](How-the-Agent-Works)
+- [Machine Base](Machine-Base)
 - [Configuration](Configuration)
 - [Commands](Commands)
 - [Extensions](Extensions)

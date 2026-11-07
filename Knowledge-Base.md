@@ -10,6 +10,7 @@ KB_ROOT/
   MEM.config.md          your settings (optional; defaults apply without it)
   MEM.index.md           the table of contents
   MEM.project.md         what the project is
+  MEM.upgrades.md        which upgrade steps this project has applied (written by upgrades)
   MEM.remote-cache.md    technical cache, only with a remote MEM source
   architecture/          how the system works today
   docs/                  feature docs, onboarding, local setup, release process
@@ -28,6 +29,11 @@ KB_ROOT/
 
 Only the files the first session creates exist at the start (see [Getting Started](Getting-Started)). Folders
 appear when there is something to put in them, and you can add folders of your own when useful.
+
+The knowledge base is shared through git, so it holds nothing true of one computer only: no machine paths,
+hostnames, usernames, or claims that a tool is installed. Those live in the [machine base](Machine-Base), outside
+every repository; the knowledge base states what the project **requires**. Logs, troubleshooting notes and examples
+may still show a path where the path is the point. `MEM LINT` points out what slipped in.
 
 ## What goes where
 

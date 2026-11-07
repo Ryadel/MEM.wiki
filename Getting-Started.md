@@ -58,6 +58,10 @@ It fills in what it can verify from the code and marks the rest as placeholders
 (`> TODO: Fill this section after inspecting the codebase.`). It must not invent project details. The knowledge base
 then grows a little with each session; see [Knowledge Base](Knowledge-Base) for what goes where.
 
+It also proposes a `project_id`, a short name for the project that stays the same for everyone. Nothing about your
+computer is written into the knowledge base: that goes in the [machine base](Machine-Base), created the first time
+it is needed.
+
 If you want to change a default, create `MEM.config.md` beside `MEM.md`, for example to set the language of the
 knowledge base or your build and test commands. A missing file, or a missing option, means the default applies. See
 [Configuration](Configuration).
@@ -96,7 +100,7 @@ A few prompts are worth knowing:
 | Prompt | What it does |
 |---|---|
 | `MEM HELP` | Lists the commands available in this installation |
-| `MEM STATUS` | MEM version, `KB_ROOT`, configuration in effect, extensions with installed and available versions |
+| `MEM STATUS` | MEM version, `KB_ROOT`, configuration in effect, extensions with installed and available versions, open upgrade steps, projects on this computer that are behind |
 | `MEM LINT` | Reviews the knowledge base for stale claims, contradictions, orphan pages, open items that are done |
 | `MEM FORCE` | Re-anchors a drifting session: the agent re-reads MEM and reports which files it read and wrote |
 
@@ -108,7 +112,9 @@ All commands are on the [Commands](Commands) page.
 `mem_update_url`. Your `MEM.config.md` is never overwritten. After the update the agent:
 
 1. reads [`MEM.upgrade.md`](https://github.com/Ryadel/MEM/blob/main/MEM.upgrade.md), the agent-oriented
-   counterpart of the changelog, and applies the upgrade steps in order from your previous version;
+   counterpart of the changelog, and applies the upgrade steps in order from your previous version. Since 1.3.0 you
+   see them as one plan with one confirmation; each step runs once per project, per computer or per checkout, and
+   what was done, refused or postponed is recorded (see [Machine base](Machine-Base#upgrades));
 2. compares each installed extension's version with the catalogue and reports the ones that are behind, without
    updating them on its own;
 3. offers any extension the catalogue gained since you were last asked.

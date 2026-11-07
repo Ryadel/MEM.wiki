@@ -7,8 +7,8 @@ Everything that needs more lives in an extension you choose to install.
 | Extension | Version | What it is for | Reaches outside the repository | Ships code |
 |---|---|---|---|---|
 | [mem-commands](mem-commands) | 1.0.0 | Review plans before building them, verify "done" claims, define your own commands | no | no |
-| [mem-toolbox](mem-toolbox) | 1.0.3 | Which tool or library to use for a task, and whether it is installed on this machine | its machine file in `~/.mem/`, and approved package installs into a dedicated environment | no |
-| [mem-workspace](mem-workspace) | 1.0.0 | Knowledge base in a private repository beside a public one, plus an optional wiki | no | no |
+| [mem-toolbox](mem-toolbox) | 1.1.0 | Which tool or library to use for a task, and whether it is installed on this machine | its sections of the machine file in `~/.mem/hosts/`, and approved package installs into a dedicated environment | no |
+| [mem-workspace](mem-workspace) | 1.0.1 | Knowledge base in a private repository beside a public one, plus an optional wiki | no | no |
 | [mem-stats](mem-stats) | 0.1.1 | Measure what agent sessions consume, into a local ledger of counts | no | yes |
 | [mem-optimize](mem-optimize) | 0.3.1 | Guided restarts, long-pause guard, re-orientation after compaction, KB page weight | no | yes |
 
@@ -97,6 +97,10 @@ The check **reports and proposes, never installs**. A version gap is not permiss
 exactly the files the catalogue lists for that extension, so `custom/` and `EXT.md` are safe by construction.
 Extensions you wrote yourself are reported as unchecked, because there is nothing to compare them against.
 `MEM STATUS` shows both versions at any time.
+
+An update that needs more than new files — moving data, removing a setting — ships an `UPGRADE.md` among the
+extension's files. Its steps join the same upgrade plan as the core's, with one confirmation, and each runs once per
+project, computer or checkout (see [Machine base](Machine-Base#upgrades)).
 
 To refuse an update permanently, change the extension's `status` in `EXT.md`.
 

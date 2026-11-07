@@ -18,6 +18,7 @@ The agent never changes a value in `MEM.config.md` without your confirmation.
 | Option | Default | Meaning |
 |---|---|---|
 | `kb_root` | `"."` | The knowledge base root, relative to the folder holding `MEM.md` |
+| `project_id` | `null` | The project's identity outside its repository, the same for everyone and on every computer: it ties local data in the [machine base](Machine-Base) to the project. Proposed at initialization and by the 1.3.0 upgrade |
 | `kb_language` | `"en"` | The language the knowledge base is written in |
 | `user_language` | `"auto"` | The language the agent replies in; `auto` means yours |
 | `link_style` | `"markdown"` | `markdown` writes `[Title](path.md)`; `wikilink` writes `[[path\|Title]]` |
