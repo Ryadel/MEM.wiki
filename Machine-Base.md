@@ -67,10 +67,10 @@ computers — with OneDrive, a private repository, anything — and each keeps i
 its own project list. MEM itself never syncs anything. Extensions' state folders (`~/.mem/<extension-id>/`) belong to
 one machine and should not be synced.
 
-Several agents may write the same file at once. Every write runs as one short command that takes a lock, re-reads the
-file, merges its change with whatever another agent wrote in the meantime, and replaces the file in one step; a lock
-is taken back only from an agent whose process has ended on this computer. Nothing is lost and no file is left half
-written.
+Several agents may write the same file at once. Every write runs as one short command: it checks what it is about to
+write, takes a lock that the operating system itself releases when the command ends — even if it is killed — re-reads
+the file, merges its change with whatever another agent wrote in the meantime, and replaces the file in one step.
+Nothing is lost, no file is left half written, and a malformed or missing record changes nothing.
 
 ## Keeping the knowledge base clean
 
@@ -98,8 +98,8 @@ What each step did is recorded:
 You see one plan per upgrade, with one confirmation: what runs on its own — only ever inside `~/.mem/` — what needs
 your approval, what is blocked and why, what was already done from another project. A step you postpone, or one that
 fails, stays pending and comes back; a step you refuse is remembered and not proposed again. An interrupted upgrade
-picks up where it stopped. At the start of a session the agent compares two short headers with the installed versions
-and reads nothing more when nothing changed.
+picks up where it stopped. At the start of a session the agent reads the two short records, compares them with the installed versions,
+and reads nothing more when nothing changed and nothing is pending.
 
 The first such upgrade is 1.3.0 itself: it creates this computer's machine base — importing what
 [mem-toolbox](mem-toolbox) 1.0.x had already recorded, without asking again — proposes a `project_id`, and lists any

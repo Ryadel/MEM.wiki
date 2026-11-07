@@ -6,7 +6,7 @@ does without asking. This page explains those rules and the reasons behind them.
 
 At the start of a session the agent reads, in order: `MEM.md`, `MEM.config.md`, `MEM.index.md`, `MEM.project.md`,
 `extensions/EXT.md` when extensions are enabled, and — when they exist — the summary of this computer's machine file
-and the two short headers of the upgrade ledgers (see [Machine base](Machine-Base)). It then reads only the pages
+and the two short upgrade ledgers (see [Machine base](Machine-Base)). It then reads only the pages
 relevant to the request. Before saying that a runtime or tool is not installed, it checks the machine file. Before a
 non-trivial change it reads the related pages and inspects the code: the code is the truth about what the system
 does, the knowledge base explains it.
