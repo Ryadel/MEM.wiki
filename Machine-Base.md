@@ -41,7 +41,8 @@ Everything in `machine.md` is an **observation** with a date and the way it was 
 - a recorded path is trusted over a quick look at `PATH` that fails, and is changed only when the path itself stops
   working — and then for every project at once;
 - "not found" never proves a tool is missing: it expires after 30 days, and the agent checks once more before telling
-  you anything is not installed. On Windows, the Store shortcuts under `WindowsApps` are not taken for a real Python;
+  you anything is not installed. On Windows, a Python shortcut under `WindowsApps` counts only if it really answers — without a
+  Store installation behind it, it just opens the Store;
 - whether a version is good enough depends on the project, so it is decided when a project uses the tool, against
   that project's minimum — never stored for everyone.
 
