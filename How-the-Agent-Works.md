@@ -86,6 +86,29 @@ convention disagree, it points out the conflict and asks which one to follow.
 
 If you only ask it to initialize or update the knowledge base, it does not touch source code.
 
+## Line endings and encoding
+
+Agent edit tools replace text byte for byte, so a repository where some files end lines with `CRLF`, others with `LF`
+and a few mix both makes replacements fail, and an agent that falls back to rewriting the file converts every line
+ending: a three-line change becomes a whole-file diff. A file saved long ago in Windows-1252, read as UTF-8 and saved
+again, loses its accented letters for good.
+
+Until your project declares a convention, the agent:
+
+- keeps each file's line endings, byte order mark and encoding, and never rewrites a file to change part of it;
+- names the encoding and line ending whenever code it writes saves a file — on Windows, Python's text mode writes
+  `CRLF` and Windows PowerShell 5.1's `Set-Content` writes the ANSI code page unless told otherwise;
+- edits a file that is not UTF-8 in its own encoding, or stops and asks, and never saves a file that would lose
+  characters;
+- checks that the diff shows only the lines it meant to change.
+
+The lasting fix is a `.gitattributes` and an `.editorconfig`, which Git and editors enforce for everyone, with or
+without MEM. At initialization and on `MEM LINT` the agent checks for them, counts the files Git stores with `CRLF` or
+mixed endings (`git ls-files --eol`) and looks for characters already lost. If something is missing it proposes, once,
+a normalization: one commit after your work in progress is committed, changing line endings only and listed in
+`.git-blame-ignore-revs`. Lost characters are recovered from the history where possible. The outcome, or your refusal,
+which is not asked again, goes in `conventions/coding-style.md`.
+
 ## No windows popping up
 
 Scripts and tests the agent writes and runs should start their child processes without visible windows. A test

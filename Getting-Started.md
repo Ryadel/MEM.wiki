@@ -62,6 +62,10 @@ It also proposes a `project_id`, a short name for the project that stays the sam
 computer is written into the knowledge base: that goes in the [machine base](Machine-Base), created the first time
 it is needed.
 
+It checks how the repository stores line endings and encodings and, if no `.gitattributes` and `.editorconfig`
+declare them, proposes a one-time normalization; see
+[How the Agent Works](How-the-Agent-Works#line-endings-and-encoding).
+
 If you want to change a default, create `MEM.config.md` beside `MEM.md`, for example to set the language of the
 knowledge base or your build and test commands. A missing file, or a missing option, means the default applies. See
 [Configuration](Configuration).
