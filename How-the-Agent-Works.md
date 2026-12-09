@@ -78,7 +78,8 @@ MEM gives them one folder, `.tmp/` at the repository root (rename it with `agent
   guard (`mem-guard.sh`, installed in `~/.mem/guard/`) puts `commit-msg` and `pre-push` hooks in your repositories —
   next to the hooks they already have, never through a global `core.hooksPath` — and a git template for new ones;
   pre-command hooks in Claude Code, Codex, Factory Droid, Qwen Code, Cursor, OpenCode and Kilo Code that refuse the
-  command, `--no-verify` and tampering with the hooks; the rule at the top of each agent's instruction files; a check
+  command, `--no-verify` and tampering with the hooks, and a pull request or commit made through a GitHub, GitLab or
+  git connector whose title, body or message credits an AI; the rule at the top of each agent's instruction files; a check
   at the start of every session. `MEM GUARD` shows its state. You can still bypass a hook yourself: it binds agents.
 - Existing history is never rewritten to remove such lines.
 - The agent does not commit or push unless you ask.

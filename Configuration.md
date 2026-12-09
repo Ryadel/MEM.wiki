@@ -58,7 +58,7 @@ Auto-detected commands are a guess from project files. Some procedures, such as 
 |---|---|---|
 | `agent_tmp_dir` | `".tmp"` | The one folder for the agent's throwaway files (keep the leading dot) |
 | `agent_tmp_retention_days` | `7` | Entries unused this long are deleted at session start; `0` turns it off |
-| `agent_credit` | `false` | `false`: no AI credit lines in commits, PRs, release notes, comments, enforced by the guard's git and agent hooks. `true`: allowed, in the form you document, and the repository gets no guard git hooks |
+| `agent_credit` | `false` | `false`: no AI credit lines in commits, PRs, release notes, comments, enforced by the guard's git and agent hooks. `true`: allowed, in the form you document, and the repository gets no guard git hooks — once the setting is committed |
 
 See [How the Agent Works](How-the-Agent-Works) for the details behind these three.
 
