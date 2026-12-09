@@ -27,6 +27,7 @@ it is needed, and a computer without one is a normal state — the agent simply 
     upgrades.md                  upgrade steps already applied on this computer
     projects.md                  the projects seen on this computer, with their versions
     checkouts/<checkout>.md      local data for one checkout of a project
+  guard/                         the agent-credit guard: mem-guard.sh, the git template, settings backups
   <extension-id>/                extensions' own state, such as mem-stats' ledger
 ```
 

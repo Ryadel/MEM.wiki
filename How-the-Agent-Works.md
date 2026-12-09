@@ -71,9 +71,15 @@ MEM gives them one folder, `.tmp/` at the repository root (rename it with `agent
   explicit instruction, such as using a dedicated bot account, changes that.
 - With `agent_credit: false` (the default) nothing the agent writes into version control or publishes for the
   project carries a line crediting an AI agent, model or tool: no `Co-authored-by:` trailer, no "Generated with"
-  line, no signature, even when the agent's own tooling adds one by default. Organisations that must disclose AI
-  assistance set `agent_credit: true` and document the form they want. An explicit request for a specific commit
-  wins either way, and trailers for people you name are untouched.
+  line, no signature, no session link, even when the agent's own tooling adds one by default. Organisations that must
+  disclose AI assistance set `agent_credit: true` and document the form they want. Trailers for people are untouched,
+  but you add them yourself: agents add no co-author lines at all.
+- The rule is **enforced**, because a written rule alone did not stop agents typing the trailer. The agent-credit
+  guard (`mem-guard.sh`, installed in `~/.mem/guard/`) puts `commit-msg` and `pre-push` hooks in your repositories —
+  next to the hooks they already have, never through a global `core.hooksPath` — and a git template for new ones;
+  pre-command hooks in Claude Code, Codex, Factory Droid, Qwen Code, Cursor, OpenCode and Kilo Code that refuse the
+  command, `--no-verify` and tampering with the hooks; the rule at the top of each agent's instruction files; a check
+  at the start of every session. `MEM GUARD` shows its state. You can still bypass a hook yourself: it binds agents.
 - Existing history is never rewritten to remove such lines.
 - The agent does not commit or push unless you ask.
 

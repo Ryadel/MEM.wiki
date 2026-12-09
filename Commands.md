@@ -36,6 +36,7 @@ Available on every installation, with no extension:
 | `MEM INIT` | Runs first-time initialization, including the extension offer |
 | `MEM UPDATE` | Updates `MEM.md`, applies the upgrade steps, checks extension versions, offers new extensions |
 | `MEM LINT` | Reviews the knowledge base, or one path of it |
+| `MEM GUARD` | Checks the agent-credit guard on this computer and in the project's repositories, and offers to install what is missing |
 | `MEM FORCE` | Re-anchors the session (see below) |
 
 All core commands are read-only except `INIT` and `UPDATE`.
