@@ -15,6 +15,7 @@
 - [mem-workspace](mem-workspace)
 - [mem-stats](mem-stats)
 - [mem-optimize](mem-optimize)
+- [mem-guard](mem-guard)
 - [mem-cleaner](mem-cleaner) (in development)
 
 [Repository](https://github.com/Ryadel/MEM) · [Specification](https://github.com/Ryadel/MEM/blob/main/src/MEM.md)

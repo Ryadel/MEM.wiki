@@ -36,7 +36,6 @@ Available on every installation, with no extension:
 | `MEM INIT` | Runs first-time initialization, including the extension offer |
 | `MEM UPDATE` | Updates `MEM.md`, applies the upgrade steps, checks extension versions, offers new extensions |
 | `MEM LINT` | Reviews the knowledge base, or one path of it |
-| `MEM GUARD` | Checks the agent-credit guard on this computer and in the project's repositories, and offers to install what is missing |
 | `MEM FORCE` | Re-anchors the session (see below) |
 
 All core commands are read-only except `INIT` and `UPDATE`.
@@ -64,6 +63,7 @@ Extensions add commands to the same namespace. A short map, with the details on 
 | `MEM WORKSPACE`, `CHECK`, `INIT` | [mem-workspace](mem-workspace) | Status of every repository in the workspace; check the layout; record it |
 | `MEM STATS ...` | [mem-stats](mem-stats) | `SETUP`, `STATUS`, `RESET`, `REPORT`, `WATCH`, `INGEST`, `PRUNE`, `INIT`, `INVENTORY`, `READ` |
 | `MEM OPTIMIZE ...` | [mem-optimize](mem-optimize) | `SETUP`, `STATUS`, `RESET`, `PAGES` |
+| `MEM GUARD`, `CHECK`, `INSTALL`, `REMOVE` | [mem-guard](mem-guard) | Check the agent-credit guard on this computer and in the project's repositories; install it; how to remove it |
 | `MEM CLEAN ...` | [mem-cleaner](mem-cleaner) | In development, not yet in the catalogue |
 
 ### How a command is resolved

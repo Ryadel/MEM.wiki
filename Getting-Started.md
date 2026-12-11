@@ -106,7 +106,6 @@ A few prompts are worth knowing:
 | `MEM HELP` | Lists the commands available in this installation |
 | `MEM STATUS` | MEM version, `KB_ROOT`, configuration in effect, extensions with installed and available versions, open upgrade steps, projects on this computer that are behind |
 | `MEM LINT` | Reviews the knowledge base for stale claims, contradictions, orphan pages, open items that are done |
-| `MEM GUARD` | Checks that agents cannot credit themselves in your commits: git hooks, agent hooks, instruction files |
 | `MEM FORCE` | Re-anchors a drifting session: the agent re-reads MEM and reports which files it read and wrote |
 
 All commands are on the [Commands](Commands) page.

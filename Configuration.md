@@ -35,7 +35,6 @@ The agent never changes a value in `MEM.config.md` without your confirmation.
 | `mem_update_url` | the published `src/MEM.md` | Where `MEM UPDATE` gets the new `MEM.md` |
 | `mem_upgrade_url` | the published `MEM.upgrade.md` | Where the agent reads the upgrade steps |
 | `mem_manifest_url` | the published `src/extensions/manifest.md` | The extension catalogue |
-| `mem_guard_url` | the published `src/guard/mem-guard.sh` | The agent-credit guard, versioned with `MEM.md` |
 | `mem_auto_update` | `true` | Attempt the update once a day, when the day's log is created |
 
 ### Project facts
@@ -58,7 +57,7 @@ Auto-detected commands are a guess from project files. Some procedures, such as 
 |---|---|---|
 | `agent_tmp_dir` | `".tmp"` | The one folder for the agent's throwaway files (keep the leading dot) |
 | `agent_tmp_retention_days` | `7` | Entries unused this long are deleted at session start; `0` turns it off |
-| `agent_credit` | `false` | `false`: no AI credit lines in commits, PRs, release notes, comments, enforced by the guard's git and agent hooks. `true`: allowed, in the form you document, and the repository gets no guard git hooks — once the setting is committed |
+| `agent_credit` | `false` | `false`: no AI credit lines in commits, PRs, release notes, comments; [mem-guard](mem-guard), when installed, enforces it with git and agent hooks. `true`: allowed, in the form you document, and the repository gets no guard git hooks — once the setting is committed |
 
 See [How the Agent Works](How-the-Agent-Works) for the details behind these three.
 
