@@ -53,7 +53,7 @@ then inspect the project before making implementation claims.
 | [mem-workspace](mem-workspace) | 1.0.1 | The knowledge base in a private repository beside a public one, with an optional wiki |
 | [mem-stats](mem-stats) | 0.1.1 | Measures what agent sessions consume (tokens, cache, context composition) into a local ledger |
 | [mem-optimize](mem-optimize) | 0.3.1 | Keeps long sessions from wasting tokens: guided restarts, long-pause guard, re-orientation after compaction |
-| [mem-guard](mem-guard) | 1.5.0 | Keeps agents from crediting themselves in your commits, tags and pull requests, with hooks they cannot skip |
+| [mem-guard](mem-guard) | 1.5.1 | Keeps agents from crediting themselves in your commits, tags and pull requests, with hooks they cannot skip |
 | [mem-cleaner](mem-cleaner) | 0.1.0 | In development, not yet in the catalogue: cleaning pipelines over files agents write |
 
 ## Links

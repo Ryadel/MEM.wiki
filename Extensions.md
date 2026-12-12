@@ -11,7 +11,7 @@ Everything that needs more lives in an extension you choose to install.
 | [mem-workspace](mem-workspace) | 1.0.1 | Knowledge base in a private repository beside a public one, plus an optional wiki | no | no |
 | [mem-stats](mem-stats) | 0.1.1 | Measure what agent sessions consume, into a local ledger of counts | no | yes |
 | [mem-optimize](mem-optimize) | 0.3.1 | Guided restarts, long-pause guard, re-orientation after compaction, KB page weight | no | yes |
-| [mem-guard](mem-guard) | 1.5.0 | Refuse AI credit lines in commits, tags and pull requests: git hooks, agent hooks, instruction blocks | the agents' settings and instruction files, `~/.mem/guard/`, the git hooks of the project's repositories; optionally the git template | yes |
+| [mem-guard](mem-guard) | 1.5.1 | Refuse AI credit lines in commits, tags and pull requests: git hooks, agent hooks, instruction blocks | the agents' settings and instruction files, `~/.mem/guard/`, the git hooks of the project's repositories; optionally the git template | yes |
 
 [mem-cleaner](mem-cleaner) is also in the repository, but it is still in development and not yet in the catalogue.
 

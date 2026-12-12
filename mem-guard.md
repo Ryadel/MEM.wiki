@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 1.5.0 |
+| Version | 1.5.1 |
 | Commands | `MEM GUARD` with subcommands `CHECK`, `INSTALL`, `REMOVE` |
 | Executable content | Yes: one POSIX shell script, `runner/mem-guard.sh` |
 | External actions | Yes: the agents' settings and global instruction files, Claude Code's project memories, `~/.mem/guard/`, the git hooks of the project's repositories; the git template only if you choose it |
@@ -23,7 +23,7 @@ It is an extension, not part of the core, because it changes things outside your
 | Agent hooks | In Claude Code, Codex, Factory Droid, Qwen Code, Cursor, OpenCode and Kilo Code: a commit, tag, push or pull request command that credits an AI is refused before it runs, and so are `--no-verify`, changing `core.hooksPath` and touching the guard's hooks. A pull request, merge or commit made through a GitHub, GitLab or git connector (an MCP tool) is judged by its title, body and message |
 | Instructions | The rule at the top of each agent's global instruction file and, if you want, of your project's own; a note in every Claude Code project memory; Claude Code's attribution settings switched off |
 
-The git hooks refuse only trailers that name an AI, so a colleague's co-author line still goes through when you add it yourself. The guard never sets a global `core.hooksPath`, which would silence your repositories' own hooks. A project whose committed `MEM.config.md` sets `agent_credit: true` gets no git hooks.
+The git hooks refuse only trailers that name an AI, so a colleague's co-author line still goes through when you add it yourself. The guard never sets a global `core.hooksPath`, which would silence your repositories' own hooks; if you already set one, every repository uses that folder, so the guard goes there only when you choose the template option, which then means every repository. A project whose committed `MEM.config.md` sets `agent_credit: true` gets no git hooks.
 
 At the start of every session a check keeps the current repository's hooks in place — only where the guard belongs: the project registers mem-guard, or you installed it there — and tells the agent what else is missing.
 
@@ -53,7 +53,7 @@ None of its own. `agent_credit` in `MEM.config.md` decides whether credit lines 
 ## Safety and permissions
 
 - It installs nothing until you confirm, and it needs `extensions_allow_executable_content: true`, since it ships a script.
-- Removing it is your decision: the agent hooks refuse `uninstall` from an agent, so you run it yourself. `sh ~/.mem/guard/mem-guard.sh uninstall` takes out everything it added — the agent hooks, the rule blocks, the notes, the template, and the git hooks of every repository it put them in. `uninstall-repo` and `uninstall-template` remove one part. Your settings backups stay.
+- Removing it is your decision: the agent hooks refuse `uninstall` from an agent, so you run it yourself. `sh ~/.mem/guard/mem-guard.sh uninstall` takes out everything it added — the agent hooks, the rule blocks, the notes, the template, and the git hooks of every repository it put them in. `uninstall-repo` and `uninstall-template` remove one part; linked worktrees share their hooks, so `uninstall-repo` in one takes the guard out of all of them and names them. The script itself goes last, and stays when something could not be taken out, so that the hooks left behind still work: fix what `uninstall` reports and run it again. Your settings backups stay.
 - You can always bypass a hook yourself with `--no-verify`: the guard binds agents, not you.
 
 ## Where its files and data live
